@@ -1,0 +1,19 @@
+name: OpenTelemetry
+on:
+  pull_request:
+    types: [opened, reopened, closed]
+  pull_request_review:
+    types: [submitted]
+  create:
+  delete:
+  push:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: plengauer/opentelemetry-github/actions/instrument/repository@76566463d7bfd113df3f358110cc5c33b6c6d119
+        env:
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://3.42.157.111:8080

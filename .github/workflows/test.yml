@@ -9,5 +9,13 @@ jobs:
   hello-world:
     runs-on: ubuntu-latest
     steps:
+      - uses: plengauer/opentelemetry-github/actions/instrument/job@76566463d7bfd113df3f358110cc5c33b6c6d119
+        env:
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://3.42.157.111:8080
+        with:
+          is_finally_job: true
+          secrets_to_redact: '["${{ github.token }}"]'
+          trace_detail_level: medium
       - run: echo hello world
-
+    permissions:
+      actions: read
